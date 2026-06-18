@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico e Plano de Ação | Colégio Virgem Poderosa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-section {
+            margin-bottom: 20px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .consultant-info {
+            font-size: 0.95em;
+            opacity: 0.85;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .intro-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 5px solid #2c5aa0;
+        }
+        
+        .intro-box h2 {
+            color: #1a3a52;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .intro-box p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .metric-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9em;
+            opacity: 0.95;
+        }
+        
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .section h2 {
+            color: #1a3a52;
+            margin-bottom: 25px;
+            font-size: 2em;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 15px;
+        }
+        
+        .section h3 {
+            color: #2c5aa0;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+        
+        .item-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .item-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+        
+        .item-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2c5aa0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .problems .item-list li:before {
+            content: "✗";
+            color: #e74c3c;
+        }
+        
+        .problem-text {
+            color: #e74c3c;
+            font-weight: 500;
+        }
+        
+        .opportunity-text {
+            color: #27ae60;
+            font-weight: 500;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th {
+            background: #2c5aa0;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .action-box {
+            background: #f0f7ff;
+            border-left: 4px solid #2c5aa0;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .action-title {
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid #2c5aa0;
+        }
+        
+        .timeline-item h4 {
+            color: #1a3a52;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-date {
+            font-size: 0.85em;
+            color: #2c5aa0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .deliverable-box {
+            background: white;
+            border: 2px solid #e8e8e8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .deliverable-title {
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 5px;
+        }
+        
+        .deliverable-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .highlight strong {
+            color: #1a3a52;
+        }
+        
+        .footer {
+            background: #1a3a52;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .step-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #2c5aa0;
+        }
+        
+        .step-number {
+            background: #2c5aa0;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .step-box h4 {
+            color: #1a3a52;
+            margin-bottom: 8px;
+        }
+        
+        .step-box p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">🎓 COLÉGIO VIRGEM PODEROSA</div>
+            <h1>Diagnóstico e Plano de Ação</h1>
+            <p class="subtitle">Consultoria de Crescimento e Estruturação Comercial</p>
+            <div class="consultant-info">
+                <strong>Consultor:</strong> Victor Silveira | PENSE Digital Educação<br>
+                <strong>Data:</strong> 17 de Junho de 2026 | <strong>Objetivo:</strong> Crescimento de 400 para 1.200 alunos em 24 meses
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRODUCAO -->
+    <div class="container">
+        <div class="intro-box">
+            <h2>Situação Atual</h2>
+            <p>
+                O Colégio Virgem Poderosa possui <strong>85 anos de história, 400 alunos ativos e uma estrutura pedagógica excelente</strong>. 
+                Porém, enfrenta gargalos comerciais que impedem o crescimento esperado para 1.200 alunos em 24 meses.
+            </p>
+            <p style="margin-top: 15px;">
+                <strong>O principal desafio não é pedagógico. É estrutural e processual.</strong> A escola tem demanda, qualidade e reputação, 
+                mas carece de sistemas, processos e equipe comercial adequadamente dimensionada.
+            </p>
+            
+            <div class="metrics">
+                <div class="metric-box">
+                    <div class="metric-number">400</div>
+                    <div class="metric-label">Alunos Atuais</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">1.200</div>
+                    <div class="metric-label">Meta 24 Meses</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">200%</div>
+                    <div class="metric-label">Crescimento Necessário</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">3</div>
+                    <div class="metric-label">Pessoas em 1 Papel</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEMAS IDENTIFICADOS -->
+    <div class="container">
+        <div class="section problems">
+            <h2>🔴 Problemas Identificados</h2>
+            
+            <h3>1. Sobrecarga de Elizabeth (Recepção)</h3>
+            <ul class="item-list">
+                <li><span class="problem-text">Faz papel de 3 vagas simultaneamente:</span> Atendimento presencial + WhatsApp + Ligações + Tráfego digital</li>
+                <li><span class="problem-text">Resultado:</span> Qualidade comprometida em todas as frentes</li>
+                <li><span class="problem-text">Impacto:</span> Perde leads quando ela está ocupada com outra atividade</li>
+            </ul>
+
+            <h3>2. Falta de Processo Comercial Definido</h3>
+            <ul class="item-list">
+                <li><span class="problem-text">Sem funil de conversão:</span> Não sabe quantos leads chegam, quantos visitam, quantas convertem</li>
+                <li><span class="problem-text">Sem follow-up estruturado:</span> Leads "morrem" sem acompanhamento sistemático</li>
+                <li><span class="problem-text">Sem rastreamento:</span> Impossível identificar o que funciona e o que não funciona</li>
+            </ul>
+
+            <h3>3. Horário Fixo Mata Vendas</h3>
+            <ul class="item-list">
+                <li><span class="problem-text">Atendimento apenas até 16h:</span> Perde mães que trabalham e só podem visitar depois</li>
+                <li><span class="problem-text">Caso real encontrado:</span> 2 mães rejeitadas por restrição de horário (uma às 13h, outra após 16h)</li>
+                <li><span class="problem-text">Impacto financeiro:</span> Cada mãe rejeitada = R$13.200-19.800/ano perdidos (mínimo)</li>
+            </ul>
+
+            <h3>4. Equipe Desalinhada nas Metas</h3>
+            <ul class="item-list">
+                <li><span class="problem-text">Falta clareza:</span> Quem é responsável por quê? Até onde cada um pode ir?</li>
+                <li><span class="problem-text">Resultado:</span> Gestão por "boa vontade" em vez de processo</li>
+                <li><span class="problem-text">Impacto:</span> Crescimento não é sustentável sem replicabilidade</li>
+            </ul>
+
+            <h3>5. Sistema RD Station Subutilizado</h3>
+            <ul class="item-list">
+                <li><span class="problem-text">Contrata a plataforma:</span> Mas usa <5% da capacidade real</li>
+                <li><span class="problem-text">Perdem:</span> Automação, rastreamento, dados e insights</li>
+                <li><span class="problem-text">Impacto:</span> Gasta dinheiro sem retorno + trabalho manual desnecessário</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- OPORTUNIDADES -->
+    <div class="container">
+        <div class="section">
+            <h2>🟢 Oportunidades de Crescimento</h2>
+            
+            <h3>Oportunidade #1: Estruturação de 3 Papéis Comerciais</h3>
+            <div class="action-box">
+                <div class="action-title">ATENDENTE 1 (Porta para Fora - Digital)</div>
+                <p><strong>Objetivo:</strong> Trazer e agendar leads</p>
+                <p><strong>Responsabilidades:</strong> Responde mensagens WhatsApp/site, faz contato inicial, agenda visita</p>
+                <p><strong>KPI:</strong> Quantos agendamentos consegue de leads que chegam</p>
+            </div>
+
+            <div class="action-box">
+                <div class="action-title">ATENDENTE 2 (Porta para Dentro - Presencial)</div>
+                <p><strong>Objetivo:</strong> Receber e converter visitante em matrícula</p>
+                <p><strong>Responsabilidades:</strong> Acolhe pai, faz tour, apresenta escola, fala preços, fecha matrícula</p>
+                <p><strong>KPI:</strong> Taxa de conversão de visitante → matrícula (meta: 30%)</p>
+            </div>
+
+            <div class="action-box">
+                <div class="action-title">ATENDENTE 3 (Pós-Venda/Sucesso do Cliente)</div>
+                <p><strong>Objetivo:</strong> Cuidar do aluno que chegou</p>
+                <p><strong>Responsabilidades:</strong> Acompanhamento pós-matrícula, blusa, documentação, horários especiais</p>
+                <p><strong>KPI:</strong> Satisfação e retenção (referências + renovação)</p>
+            </div>
+
+            <h3>Oportunidade #2: Flexibilizar Horário</h3>
+            <ul class="item-list">
+                <li><span class="opportunity-text">Ganho imediato:</span> 2 mães que foram rejeitadas = R$ 26.400-39.600/ano</li>
+                <li><span class="opportunity-text">Solução:</span> Atendente 2 pode fazer tour fora do horário padrão (ajuste com inspetor)</li>
+                <li><span class="opportunity-text">Implementação:</span> Próxima segunda já pode receber a mãe das 13h</li>
+            </ul>
+
+            <h3>Oportunidade #3: Usar RD Station no Potencial Total</h3>
+            <ul class="item-list">
+                <li><span class="opportunity-text">Automação de welcome:</span> Lead preenche formulário → recebe mensagem automática</li>
+                <li><span class="opportunity-text">Funil visual:</span> Saber exatamente em que estágio cada lead está</li>
+                <li><span class="opportunity-text">Follow-up agendado:</span> Lembretes automáticos para não esquecer ninguém</li>
+                <li><span class="opportunity-text">Relatórios:</span> Saber quantos visitam, quantos fecham, taxa de conversão</li>
+            </ul>
+
+            <h3>Oportunidade #4: Treinamento de Perfil Comportamental</h3>
+            <ul class="item-list">
+                <li><span class="opportunity-text">Problema:</span> Equipe não sabe lidar com diferentes perfis de pai</li>
+                <li><span class="opportunity-text">Solução:</span> Treinamento em 4 perfis (agitado, calmo, analítico, intuitivo)</li>
+                <li><span class="opportunity-text">Resultado:</span> Atendimento mais empático + menos conflitos internos</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PLANO DE ACAO -->
+    <div class="container">
+        <div class="section">
+            <h2>📋 Plano de Ação - Próximas 4 Semanas</h2>
+
+            <div class="highlight">
+                <strong>Foco:</strong> Diagnóstico claro + Estruturação básica (sem gastar muito no começo)
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">SEMANA 1 (Esta semana)</div>
+                    <h4>📊 Criar Funil</h4>
+                    <p>Entender números reais: quantos leads chegam → quantos agendamentos → quantos visitam → quantos fecham</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">SEMANA 2</div>
+                    <h4>👥 Definir Papéis</h4>
+                    <p>Escrever exatamente quem faz o quê. Quem é responsável por cada etapa?</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">SEMANA 3</div>
+                    <h4>🎓 Treinamento</h4>
+                    <p>Treinar equipe em perfil comportamental + alinhamento de metas</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">SEMANA 4</div>
+                    <h4>🚀 Ativar</h4>
+                    <p>Começar a usar RD Station no potencial. Automatizar follow-up.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Acompanhamento & Validação</h3>
+            <div class="action-box">
+                <p>📅 <strong>Encontro Semana 2 (segunda-feira à tarde):</strong> Apresentar funil + divisão de papéis</p>
+                <p>📅 <strong>Encontro Semana 4:</strong> Revisar implementação + ajustes</p>
+                <p>📅 <strong>Encontro Semana 8:</strong> Resultado após 1 mês (comparar antes/depois)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENTREGAS -->
+    <div class="container">
+        <div class="section">
+            <h2>✅ Entregas Confirmadas</h2>
+
+            <h3>Semana 1 (ESTA SEMANA)</h3>
+            <div class="deliverable-box">
+                <div class="deliverable-title">1. Funil de Conversão (Formato Simples)</div>
+                <div class="deliverable-desc">Planilha/visual com: Leads chegam → Agendamentos → Visitantes → Matrículas. Objetivo: ver onde vazamos mais gente.</div>
+            </div>
+
+            <h3>Semana 2</h3>
+            <div class="deliverable-box">
+                <div class="deliverable-title">2. Divisão de Papéis (Mapa Visual)</div>
+                <div class="deliverable-desc">Documento claro mostrando: Atendente 1 faz X. Atendente 2 faz Y. Atendente 3 faz Z. Com KPIs cada um.</div>
+            </div>
+
+            <div class="deliverable-box">
+                <div class="deliverable-title">3. Script de Atendimento</div>
+                <div class="deliverable-desc">Aberturas de conversa, perguntas certas, objeções respondidas. Para que não fique improvisado.</div>
+            </div>
+
+            <h3>Semana 3</h3>
+            <div class="deliverable-box">
+                <div class="deliverable-title">4. Treinamento Perfil Comportamental</div>
+                <div class="deliverable-desc">Sessão ao vivo com todo o time explicando os 4 perfis (agitado, calmo, analítico, intuitivo) e como atender cada um.</div>
+            </div>
+
+            <h3>Semana 4</h3>
+            <div class="deliverable-box">
+                <div class="deliverable-title">5. Guia de Uso RD Station</div>
+                <div class="deliverable-desc">Reunião com RD Station (já contratada) para configurar: funil visual, automações básicas, relatórios.</div>
+            </div>
+
+            <h3>Contínuo</h3>
+            <div class="deliverable-box">
+                <div class="deliverable-title">6. Acompanhamento Semanal</div>
+                <div class="deliverable-desc">Reuniões de 30-60 min para revisar números, ajustar e manter momentum.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVESTIMENTO -->
+    <div class="container">
+        <div class="section">
+            <h2>💰 Investimento Necessário</h2>
+
+            <h3>Curto Prazo (Próximas 4 semanas)</h3>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Custo</th>
+                    <th>Notas</th>
+                </tr>
+                <tr>
+                    <td><strong>Consultoria Victor (4 reuniões)</strong></td>
+                    <td>Conforme acordado</td>
+                    <td>Diagnóstico + Estruturação base</td>
+                </tr>
+                <tr>
+                    <td><strong>RD Station (já contratado)</strong></td>
+                    <td>R$ 0</td>
+                    <td>Só precisam usar melhor</td>
+                </tr>
+                <tr>
+                    <td><strong>Terceira pessoa (Atendente)</strong></td>
+                    <td>Variável</td>
+                    <td>Importante para 2-4 semanas depois</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <strong>ROI esperado:</strong> Cada matrícula nova = R$13.200-19.800/ano. Se ganhar 5 matrículas/mês extras = R$66k-99k/mês em receita nova.
+            </div>
+        </div>
+    </div>
+
+    <!-- PROXIMOS PASSOS -->
+    <div class="container">
+        <div class="section">
+            <h2>🎯 Próximos Passos</h2>
+
+            <div class="next-steps">
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <h4>Confirmar Participantes</h4>
+                    <p>Quem participa do treinamento de perfil comportamental? (Recomendado: Leonardo, Elizabeth, Marcelo, Gisele)</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <h4>Agendar Reunião RD</h4>
+                    <p>Ligar para RD Station para aula sobre funil visual e automações no próximo mês</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <h4>Começar Funil Esta Semana</h4>
+                    <p>Elizabeth começa a registrar: quantos leads/dia, quantos agendamentos, quantas visitas</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-number">4</div>
+                    <h4>Confirmar Horário Flexível</h4>
+                    <p>Leonardo autoriza exceções de horário para visitantes que não podem vir 7h30-16h</p>
+                </div>
+            </div>
+
+            <div class="highlight" style="margin-top: 40px;">
+                <strong>⏰ Próxima Reunião:</strong> Segunda-feira à tarde da próxima semana | Apresentar funil + divisão de papéis
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 style="margin-bottom: 15px;">Colégio Virgem Poderosa</h3>
+            <p><strong>Objetivo:</strong> Crescer de 400 para 1.200 alunos em 24 meses</p>
+            <p style="margin-top: 10px; font-size: 0.95em; opacity: 0.9;">
+                Diagrama preparado por Victor Silveira | PENSE Digital Educação | 17/06/2026
+            </p>
+            <p style="margin-top: 20px; font-size: 0.85em; opacity: 0.7;">
+                Este plano é um diagnóstico baseado em conversas e observações diretas. Números são estimativas baseadas em 250+ escolas consultadas.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
